@@ -706,7 +706,7 @@ img.badge.fl{object-fit:cover}
     <p class="gain" id="r-anciennes" style="margin:-6px 0 10px">Les paris des anciennes règles (arrêtées ou remplacées) ont été retirés le 21 novembre 2026.</p>
     <div class="rmise"><input id="r-mise" type="hidden">
       <span class="gain">mise conseillée : de 0,75 u à 3 u selon la confiance du modèle (une estimation, pas une certitude)</span></div>
-    <div class="chips rvue" id="r-vue"><button type="button" aria-pressed="true" data-v="reels">Règles actuelles</button><button type="button" aria-pressed="false" data-v="tests">Méthode : tests sur le passé</button></div>
+    <div class="chips rvue" id="r-vue"><button type="button" aria-pressed="true" data-v="reels">Nos vrais paris</button><button type="button" aria-pressed="false" data-v="tests">Simulations</button></div>
     <p class="simnote" id="r-vuenote"></p>
     <div class="chips" id="r-per"></div>
     <div class="rnav" id="r-nav" hidden></div>
@@ -2877,7 +2877,7 @@ let REG = null, rPer = "semaine", rSport = "tous", rPage = 0, rOuvert = "", rDec
    "reels" = paris reellement publies (vue par defaut) ; "tests" = regles actuelles rejouees sur des matchs passes. */
 let rVue = "reels";
 const regVue = () => REG.filter(e => rVue === "tests" ? e.sim : !e.sim && (rVue === "tout" || !e.anc));   /* 09/11/2026 : "tout" = aussi les regles arretees (anc) */
-const R_VUE_NOTE = {reels: "Paris publiés avec nos règles actuelles. Les tests sur le passé sont à part.",
+const R_VUE_NOTE = {reels: "Paris réellement publiés, avec une règle en service, une vraie cote et son bookmaker. Chaque pari est contrôlé automatiquement.",
   tout: "Tous les paris publiés depuis le début, y compris ceux des règles arrêtées ou remplacées (anciennes versions, golf, Formule 1).",
   tests: "Ces paris n'ont jamais été publiés ni joués : c'est la règle actuelle rejouée sur des matchs passés, avec les cotes de l'époque. Une partie de ces matchs a servi à choisir les règles : ces chiffres sont plus flatteurs que la réalité et ne garantissent rien pour l'avenir."};
 let R_PAR_PAGE = 20;
