@@ -311,7 +311,16 @@ window.GB_L = {
 "Tersimpan.",
 "atau",
 "Saya berusia 18 tahun atau lebih",
-"Keluar"
+"Keluar",
+"G-BET hanya untuk orang dewasa (18 tahun ke atas).",
+"Taruhan olahraga mengandung risiko: utang, isolasi, kecanduan. Tidak ada prediksi yang menjamin kemenangan.",
+"Butuh bantuan?",
+"(panggilan tanpa biaya tambahan)",
+"Saya berusia 18 tahun ke atas, masuk",
+"Saya di bawah umur",
+"Tetapkan batas atau kecualikan diri dari perjudian (ANJ)",
+"Aturan: saling menghormati, tanpa hinaan, tautan, nomor atau kontak, tanpa iklan tipster lain, tanpa ajakan bertaruh besar. Satu pesan setiap 20 detik. Laporkan masalah dengan ⚑.",
+"Masuk untuk memberi suara"
 ],
 "H": [
 "Bot yang setiap hari menganalisis pertandingan 7 cabang olahraga dan hanya memublikasikan taruhan yang memenuhi aturan yang diuji pada beberapa musim pertandingan lalu. Uji ini tidak menjamin apa pun untuk masa depan.",

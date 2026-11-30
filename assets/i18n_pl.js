@@ -311,7 +311,16 @@ window.GB_L = {
 "Zapisano.",
 "lub",
 "Mam 18 lat lub więcej",
-"Wyloguj"
+"Wyloguj",
+"G-BET jest tylko dla osób pełnoletnich (18 lat i więcej).",
+"Zakłady sportowe wiążą się z ryzykiem: zadłużenie, izolacja, uzależnienie. Żaden typ nie gwarantuje wygranej.",
+"Potrzebujesz pomocy?",
+"(połączenie bez dopłaty)",
+"Mam 18 lat lub więcej, wchodzę",
+"Jestem niepełnoletni(a)",
+"Ustaw limity lub wyklucz się z hazardu (ANJ)",
+"Zasady: szacunek, bez obelg, linków, numerów i kontaktów, bez reklamy innych typerów, bez namawiania do wysokich stawek. Jedna wiadomość co 20 s. Zgłaszaj problemy przez ⚑.",
+"Zaloguj się, aby głosować"
 ],
 "H": [
 "Bot, który codziennie analizuje mecze 7 dyscyplin i publikuje tylko zakłady spełniające reguły sprawdzone na kilku sezonach minionych meczów. Te testy niczego nie gwarantują na przyszłość.",

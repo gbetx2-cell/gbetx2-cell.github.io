@@ -341,6 +341,15 @@ details p+p{margin-top:8px}
 .msg .sig{float:right;background:none;border:0;color:var(--muted);cursor:pointer;font-size:13px;line-height:1;padding:0 0 0 10px}
 .msg .sig:hover,.msg .sig:focus-visible{color:var(--loss)}
 .msg.me{align-self:flex-end;background:var(--raise);border-color:#4a3b14}
+#age18{position:fixed;inset:0;z-index:9999;background:rgba(5,6,10,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+#age18[hidden]{display:none}
+.age18-c{max-width:440px;background:var(--surface,#14161d);border:1px solid var(--line,#2a2d38);border-radius:16px;padding:22px;color:var(--text,#f3efe6);line-height:1.45;font-size:.95rem}
+.age18-c p{margin:0 0 12px}.age18-c a{color:var(--gold,#c9a227)}
+.age18-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 10px}
+.age18-b button{padding:12px 8px;border-radius:10px;border:1px solid var(--line,#2a2d38);background:var(--surface-2,#1d2029);color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.age18-l{font-size:.8rem;text-align:center;margin:0!important}
+.chat-charte{margin:0;padding:6px 16px;font-size:.72rem;color:var(--mut, #9aa);border-top:1px solid var(--line)}
+.badge-off{font-size:.65rem;background:#c9a227;color:#111;border-radius:4px;padding:1px 5px;margin-left:4px}
 .chat-foot{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .chat-foot input{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 14px}
 
@@ -675,6 +684,28 @@ img.badge.fl{object-fit:cover}
 </style>
 </head>
 <body>
+<!-- 30/11/2026 (decision 12) : fenetre 18+ et risques a l'arrivee (une fois par appareil, puis tous les 30 jours) -->
+<div id="age18" role="dialog" aria-modal="true" aria-labelledby="age18-t" hidden>
+  <div class="age18-c">
+    <p id="age18-t"><b>G-BET est réservé aux personnes majeures (18 ans et plus).</b></p>
+    <p>Les paris sportifs comportent des risques : endettement, isolement, dépendance. Aucun pronostic ne garantit un gain.</p>
+    <p><span>Besoin d'aide ?</span> <b>09 74 75 13 13</b> <span>(appel non surtaxé)</span> · <a href="https://www.joueurs-info-service.fr" target="_blank" rel="noopener">joueurs-info-service.fr</a></p>
+    <div class="age18-b"><button type="button" id="age18-oui">J'ai 18 ans ou plus, j'entre</button><button type="button" id="age18-non">Je suis mineur(e)</button></div>
+    <p class="age18-l"><a href="https://interdictiondejeux.anj.fr" target="_blank" rel="noopener">Me fixer des limites ou m'exclure des jeux (ANJ)</a></p>
+  </div>
+</div>
+<script>
+(function(){
+  var cle = "gbet_majeur_t", t = 0;
+  try { t = Number(localStorage.getItem(cle) || 0); } catch (_){}
+  if (t && Date.now() - t < 30 * 864e5) return;
+  var f = document.getElementById("age18"); f.hidden = false; document.documentElement.style.overflow = "hidden";
+  document.getElementById("age18-oui").onclick = function(){ try { localStorage.setItem(cle, String(Date.now())); } catch (_){}
+    f.hidden = true; document.documentElement.style.overflow = ""; };
+  document.getElementById("age18-non").onclick = function(){ location.href = "https://www.joueurs-info-service.fr"; };
+  document.getElementById("age18-oui").focus();
+})();
+</script>
 
 <header>
   <div class="wrap bar">
@@ -952,6 +983,7 @@ img.badge.fl{object-fit:cover}
     <div class="chat-score" id="chat-score"></div>
   </div>
   <div class="chat-body" id="chat-body"></div>
+  <p class="chat-charte" id="chat-charte">Charte : respect, pas d'insultes, pas de liens, numéros ni contacts, pas de publicité pour d'autres pronostiqueurs, pas d'incitation à miser gros. Un message toutes les 20 s. Signalez ce qui ne va pas avec ⚑.</p>
   <form class="chat-foot" id="chat-form">
     <input id="chat-input" placeholder="Écrire un message… (connexion requise)" autocomplete="off" maxlength="300">
     <button class="cta" type="submit">Envoyer</button>
@@ -978,6 +1010,7 @@ img.badge.fl{object-fit:cover}
       <label class="gain" for="gate-pass">Mot de passe</label>
       <input id="gate-pass" type="password" autocomplete="current-password" minlength="8" required>
       <label class="gate-check" id="gate-age-l" hidden><input id="gate-age" type="checkbox"> J'ai 18 ans ou plus</label>
+      <div id="gate-ts" hidden style="margin:6px 0"></div>
       <label class="gate-check"><input id="gate-stay" type="checkbox" checked> Rester connecté sur cet appareil</label>
       <p class="gate-err" id="gate-err" hidden></p>
       <button class="cta" type="submit" id="gate-submit">Se connecter</button>
@@ -1255,6 +1288,7 @@ document.addEventListener("click", async e => {
   const box = b.closest(".vote"); if (!box || box.dataset.busy) return;
   const k = box.dataset.k, v = b.classList.contains("up") ? 1 : -1;
   if ((VOTES.get(k) || {}).mine) return;
+  if (!ME){ $("#gate").hidden = false; $("#gate-user").focus(); preparerGoogle(); return; }   /* 30/11/2026 : vote reserve aux comptes */
   box.dataset.busy = "1"; b.classList.add("pop"); gerbeVote(b, v);
   try {
     const r = await api("/api/vote", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({key: k, vid: VID, v})});
@@ -1371,10 +1405,20 @@ $("#cpt-suppr").addEventListener("click", async () => {
 });
 /* Connexion Google : le bouton n'apparait que si le serveur a un identifiant Google (GOOGLE_CLIENT_ID) ;
    le script de Google n'est charge qu'a l'ouverture de la fenetre de connexion (rien chez Google sinon). */
-let GOOGLE_ID = null, googlePret = false;
+let GOOGLE_ID = null, googlePret = false, TURNSTILE_KEY = "", turnstileJeton = "";
+/* 30/11/2026 (decision 5) : case anti-robot Cloudflare Turnstile, a l'inscription seulement, si le serveur a une cle */
+async function preparerTurnstile(){
+  if (!TURNSTILE_KEY || gateMode !== "up" || $("#gate-ts").dataset.ok) return;
+  $("#gate-ts").dataset.ok = "1"; $("#gate-ts").hidden = false;
+  window.tsPret = () => turnstile.render("#gate-ts", {sitekey: TURNSTILE_KEY, language: "fr",
+    callback: j => { turnstileJeton = j; }, "expired-callback": () => { turnstileJeton = ""; }});
+  const s = document.createElement("script");
+  s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsPret&render=explicit"; s.async = true;
+  document.head.append(s);
+}
 async function preparerGoogle(){
   try {
-    if (GOOGLE_ID === null){ const c = await api("/api/auth/config"); GOOGLE_ID = (c && c.google_client_id) || ""; }
+    if (GOOGLE_ID === null){ const c = await api("/api/auth/config"); GOOGLE_ID = (c && c.google_client_id) || ""; TURNSTILE_KEY = (c && c.turnstile_site_key) || ""; preparerTurnstile(); }
     if (!GOOGLE_ID) return;
     $("#gate-google").hidden = false; $("#gate-ou").hidden = false;
     if (googlePret) return;
@@ -1403,6 +1447,8 @@ $("#gate-tabs").addEventListener("click", e => {
   $("#gate-pass").autocomplete = gateMode === "up" ? "new-password" : "current-password";
   $("#gate-age-l").hidden = gateMode !== "up";
   $("#gate-err").hidden = true;
+  $("#gate-ts").hidden = gateMode !== "up" || !$("#gate-ts").dataset.ok;
+  preparerTurnstile();
 });
 $("#btn-login").addEventListener("click", () => { $("#gate").hidden = false; $("#gate-user").focus(); preparerGoogle(); });
 $("#gate").addEventListener("click", e => { if (e.target.id === "gate") $("#gate").hidden = true; });
@@ -1413,6 +1459,7 @@ $("#gate-form").addEventListener("submit", async e => {
   const err = $("#gate-err");
   /* 04/11/2026 (demande explicite) : un compte ne se cree qu'apres "J'ai 18 ans ou plus" (le serveur le verifie aussi) */
   if (gateMode === "up" && !$("#gate-age").checked){ err.textContent = "Cochez la case : vous devez avoir 18 ans ou plus."; err.hidden = false; return; }
+  if (gateMode === "up" && TURNSTILE_KEY && !turnstileJeton){ err.textContent = "Cochez la case anti-robot."; err.hidden = false; return; }
   try {
     const res = await api(gateMode === "up" ? "/api/signup" : "/api/login", {
       method: "POST", headers: {"Content-Type": "application/json"},
@@ -1420,8 +1467,10 @@ $("#gate-form").addEventListener("submit", async e => {
          la session meurt a la fermeture du navigateur. Avant, la case
          n'oubliait que le pseudo et le cookie durait 30 jours dans tous les
          cas -- on etait reconnecte malgre soi. */
-      body: JSON.stringify({username, password, stay: $("#gate-stay").checked, majeur: gateMode === "up" && $("#gate-age").checked}),
+      body: JSON.stringify({username, password, stay: $("#gate-stay").checked, majeur: gateMode === "up" && $("#gate-age").checked,
+                            turnstile: gateMode === "up" ? turnstileJeton : ""}),
     });
+    if (gateMode === "up" && window.turnstile){ try { turnstile.reset("#gate-ts"); } catch (_){} turnstileJeton = ""; }
     if (!res.ok){ err.textContent = res.reason || "Connexion impossible"; err.hidden = false; return; }
     ME = res.username;
     if ($("#gate-stay").checked) store.set("gbet-user", ME);
@@ -2692,7 +2741,8 @@ async function majChat(){
       const moi = ME && m.username === ME;
       const h = m.created_at ? new Date(m.created_at).toLocaleTimeString(LOC(), {timeZone: TZ(), hour: "2-digit", minute: "2-digit"}) : "";
       const sig = !moi && m.id ? `<button type="button" class="sig" data-id="${Number(m.id)}" aria-label="Signaler ce message" title="Signaler ce message">⚑</button>` : "";
-      return `<div class="msg ${moi ? "me" : ""}"><u>${esc(m.username)}<time>${h}</time>${sig}</u>${esc(m.message)}</div>`;
+      const off = m.officiel ? ` <b class="badge-off">G-BET officiel</b>` : "";
+      return `<div class="msg ${moi ? "me" : ""}"><u>${esc(m.username)}${off}<time>${h}</time>${sig}</u>${esc(m.message)}</div>`;
     }).join("") : `<p class="gain">Aucun message pour l'instant. Lancez la discussion.</p>`;
     $("#chat-body").scrollTop = $("#chat-body").scrollHeight;
   } catch (_){}
@@ -2742,8 +2792,10 @@ document.querySelector("nav").addEventListener("click", e => {
 function suivre(type){
   try {
     if (localStorage.getItem("gbet_moi") === "1") return;      /* 27/10/2026 : appareil de l'admin, jamais compte (marque depuis la page admin) */
-    let id = localStorage.getItem("gbet_vid");
-    if (!id){ id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); localStorage.setItem("gbet_vid", id); }
+    /* 30/11/2026 (CNIL, mesure d'audience exemptee) : identifiant anonyme renouvele au plus tard tous les 13 mois */
+    let id = localStorage.getItem("gbet_vid"), ne = Number(localStorage.getItem("gbet_vid_t") || 0);
+    if (!id || !ne || Date.now() - ne > 390 * 864e5){ id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
+      localStorage.setItem("gbet_vid", id); localStorage.setItem("gbet_vid_t", String(Date.now())); }
     const w = innerWidth, appareil = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? (w > 700 ? "tablette" : "mobile") : "ordinateur";
     fetch(apiActif() + "/api/track", {method: "POST", credentials: "include", keepalive: true, headers: {"Content-Type": "application/json"},
       body: JSON.stringify({type, page: {jour: "Paris du jour", res: "Résultats", mise: "Ma mise", aide: "Aide"}[pageOuverte()] || "Accueil",
