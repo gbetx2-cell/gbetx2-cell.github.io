@@ -209,9 +209,9 @@ COMPETITION_FLAGS = {
 # etaient absents de Publications / "Paris du jour" alors qu'ils comptaient
 # bien dans les Resultats.
 # 06/11/2026 : golf et f1 retires (demande explicite).
-PROGRAMME_SPORTS = ("football", "baseball", "nba", "nhl", "hockey", "nfl", "tennis", "wnba", "npb", "kbo", "nbl", "euroleague", "mma", "grebl", "kbl", "cba", "nbam", "hfra", "hpol", "hrom", "hromf", "hden", "hesp")
+PROGRAMME_SPORTS = ("football", "baseball", "nba", "nhl", "hockey", "nfl", "tennis", "wnba", "npb", "kbo", "nbl", "euroleague", "mma", "grebl", "kbl", "cba", "nbam", "hfra", "hpol", "hrom", "hromf", "hden", "hesp", "hbl", "hnor", "hhun", "hhunf", "hpolf", "hdenf")
 SPORT_ICON = {"baseball": "⚾", "nba": "🏀", "nhl": "🏒", "hockey": "🏒", "nfl": "🏈", "tennis": "🎾", "wnba": "🏀",
-              "npb": "⚾", "kbo": "⚾", "nbl": "🏀", "euroleague": "🏀", "mma": "🥊", "grebl": "🏀", "kbl": "🏀", "cba": "🏀", "nbam": "🏀", "hfra": "🤾", "hpol": "🤾", "hrom": "🤾", "hromf": "🤾", "hden": "🤾", "hesp": "🤾"}
+              "npb": "⚾", "kbo": "⚾", "nbl": "🏀", "euroleague": "🏀", "mma": "🥊", "grebl": "🏀", "kbl": "🏀", "cba": "🏀", "nbam": "🏀", "hfra": "🤾", "hpol": "🤾", "hrom": "🤾", "hromf": "🤾", "hden": "🤾", "hesp": "🤾", "hbl": "🤾", "hnor": "🤾", "hhun": "🤾", "hhunf": "🤾", "hpolf": "🤾", "hdenf": "🤾"}
 
 # Sports ou paris.conseil n'est jamais une info independante : c'est soit un
 # mirroir du value bet ("Victoire X"), soit un mirroir du player pick ("Total
@@ -221,7 +221,7 @@ SPORT_ICON = {"baseball": "⚾", "nba": "🏀", "nhl": "🏒", "hockey": "🏒",
 # doublon (meme info sous 2 etiquettes) ou pire, un player pick affiche a
 # tort sous le libelle "Conseil" quand aucun value bet n'avait passe les
 # criteres -- signale par l'utilisateur comme peu clair cote client.
-SPORTS_CONSEIL_IS_MIRROR = {"nba", "nhl", "baseball", "wnba", "nfl", "npb", "kbo", "nbl", "euroleague", "mma", "grebl", "kbl", "cba", "nbam", "hfra", "hpol", "hrom", "hromf", "hden", "hesp"}   # golf retire 06/11/2026 ; + cba 27/11
+SPORTS_CONSEIL_IS_MIRROR = {"nba", "nhl", "baseball", "wnba", "nfl", "npb", "kbo", "nbl", "euroleague", "mma", "grebl", "kbl", "cba", "nbam", "hfra", "hpol", "hrom", "hromf", "hden", "hesp", "hbl", "hnor", "hhun", "hhunf", "hpolf", "hdenf"}   # golf retire 06/11/2026 ; + cba 27/11
 
 # "tennis" retire de SPORTS_CONSEIL_IS_MIRROR le 22/08/2026 (bug confirme
 # en production, demande explicite : "le tennis des fois ne montre pas
@@ -263,7 +263,7 @@ SPORT_LABEL = {"football": "Football", "baseball": "Baseball (MLB)",
                "nfl": "Football US (NFL)", "tennis": "Tennis", "wnba": "Basketball (WNBA)",
                "npb": "Baseball (NPB)", "kbo": "Baseball (KBO)",
                "nbl": "Basketball (NBL)", "euroleague": "Basketball (Euroleague)", "mma": "MMA (UFC)",
-               "grebl": "Basketball (Grèce)", "kbl": "Basketball (KBL)", "cba": "Basketball (Chine)", "nbam": "Basketball (NBA)", "hfra": "Handball (France)", "hpol": "Handball (Pologne)", "hrom": "Handball (Roumanie)", "hromf": "Handball (Roumanie F)", "hden": "Handball (Danemark)", "hesp": "Handball (Espagne)"}
+               "grebl": "Basketball (Grèce)", "kbl": "Basketball (KBL)", "cba": "Basketball (Chine)", "nbam": "Basketball (NBA)", "hfra": "Handball (France)", "hpol": "Handball (Pologne)", "hrom": "Handball (Roumanie)", "hromf": "Handball (Roumanie F)", "hden": "Handball (Danemark)", "hesp": "Handball (Espagne)", "hbl": "Handball (Allemagne)", "hnor": "Handball (Norvège)", "hhun": "Handball (Hongrie)", "hhunf": "Handball (Hongrie F)", "hpolf": "Handball (Pologne F)", "hdenf": "Handball (Danemark F)"}
 
 # Libelle FR par categorie de player pick, tous sports confondus (football:
 # buteur/passeur/decisif : baseball/basket/hockey/NFL ont leurs propres
@@ -615,7 +615,7 @@ def fetch_programme(days_back: int = 0, seulement_publies: bool = False) -> list
                 item["home_logo"] = f"https://media.api-sports.io/basketball/teams/{int(home_team_id)}.png"
             if str(away_team_id or "").isdigit():
                 item["away_logo"] = f"https://media.api-sports.io/basketball/teams/{int(away_team_id)}.png"
-        elif sport in ("hfra", "hpol", "hrom", "hromf", "hden", "hesp"):
+        elif sport in ("hfra", "hpol", "hrom", "hromf", "hden", "hesp", "hbl", "hnor", "hhun", "hhunf", "hpolf", "hdenf"):
             # Logos handball (05/10/2026) : ids api-sports handball
             if str(home_team_id or "").isdigit():
                 item["home_logo"] = f"https://media.api-sports.io/handball/teams/{int(home_team_id)}.png"
@@ -659,7 +659,7 @@ def fetch_programme(days_back: int = 0, seulement_publies: bool = False) -> list
             from data_providers import logos as _L
             _sp_l = {"nbl": "basketball", "euroleague": "basketball", "grebl": "basketball", "kbl": "basketball", "cba": "basketball",
                      "nbam": "basketball", "hfra": "handball", "hpol": "handball", "hrom": "handball",
-                     "hromf": "handball", "hden": "handball", "hesp": "handball", "npb": "baseball", "kbo": "baseball"}.get(sport, sport or "football")
+                     "hromf": "handball", "hden": "handball", "hesp": "handball", "hbl": "handball", "hnor": "handball", "hhun": "handball", "hhunf": "handball", "hpolf": "handball", "hdenf": "handball", "npb": "baseball", "kbo": "baseball"}.get(sport, sport or "football")
             for cote_, nom_ in (("home", home), ("away", away)):
                 if item.get(f"{cote_}_logo"):
                     item[f"{cote_}_logo"] = _L.logo_fiable(item[f"{cote_}_logo"], nom_, _sp_l)

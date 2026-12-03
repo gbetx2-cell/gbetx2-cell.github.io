@@ -20,7 +20,7 @@
     kbl: {n: 4, len: 600, sd: 13.1, adv: 1.3, mot: "point"},
     hockey: {n: 3, len: 1200, sd: 2.9, adv: .35, mot: "but"}, nhl: {n: 3, len: 1200, sd: 2.9, adv: .35, mot: "but"},
     hfra: {n: 2, len: 1800, sd: 5.9, adv: .75, mot: "but"}, hpol: {n: 2, len: 1800, sd: 8.85, adv: .7, mot: "but"}, hrom: {n: 2, len: 1800, sd: 6.25, adv: 1, mot: "but"},
-    hromf: {n: 2, len: 1800, sd: 7.25, adv: .8, mot: "but"}, hden: {n: 2, len: 1800, sd: 5.5, adv: 1, mot: "but"}, hesp: {n: 2, len: 1800, sd: 6.7, adv: 1.2, mot: "but"}
+    hromf: {n: 2, len: 1800, sd: 7.25, adv: .8, mot: "but"}, hden: {n: 2, len: 1800, sd: 5.5, adv: 1, mot: "but"}, hesp: {n: 2, len: 1800, sd: 6.7, adv: 1.2, mot: "but"}, hbl: {n: 2, len: 1800, sd: 6.7, adv: 1.2, mot: "but"}, hnor: {n: 2, len: 1800, sd: 6.7, adv: 1.2, mot: "but"}, hhun: {n: 2, len: 1800, sd: 6.7, adv: 1.2, mot: "but"}, hhunf: {n: 2, len: 1800, sd: 6.7, adv: 1.2, mot: "but"}, hpolf: {n: 2, len: 1800, sd: 6.7, adv: 1.2, mot: "but"}, hdenf: {n: 2, len: 1800, sd: 6.7, adv: 1.2, mot: "but"}
   };
   var BASE = {baseball: [4.45, .04], mlb: [4.45, .04], npb: [3.9, .08], kbo: [4.8, 0]};
 
