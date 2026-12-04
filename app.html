@@ -2791,18 +2791,32 @@ document.querySelector("nav").addEventListener("click", e => {
    le navigateur : aucune adresse IP, aucun traceur tiers. */
 function suivre(type){
   try {
-    if (localStorage.getItem("gbet_moi") === "1") return;      /* 27/10/2026 : appareil de l'admin, jamais compte (marque depuis la page admin) */
+    if (localStorage.getItem("gbet_moi") === "1") return;      /* 27/10/2026 : appareil de l'admin, jamais compte (lien ?moi=1 depuis la page admin) */
+    if (/\bClaude\//.test(navigator.userAgent) || navigator.webdriver) return;   /* 04/12/2026 : verifications faites par Claude ou un robot */
     /* 30/11/2026 (CNIL, mesure d'audience exemptee) : identifiant anonyme renouvele au plus tard tous les 13 mois */
     let id = localStorage.getItem("gbet_vid"), ne = Number(localStorage.getItem("gbet_vid_t") || 0);
     if (!id || !ne || Date.now() - ne > 390 * 864e5){ id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
       localStorage.setItem("gbet_vid", id); localStorage.setItem("gbet_vid_t", String(Date.now())); }
-    const w = innerWidth, appareil = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? (w > 700 ? "tablette" : "mobile") : "ordinateur";
+    const w = innerWidth, ipad = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1,
+          appareil = ipad ? "tablette" : /Mobi|Android|iPhone/i.test(navigator.userAgent) ? (w > 700 ? "tablette" : "mobile") : "ordinateur";
     fetch(apiActif() + "/api/track", {method: "POST", credentials: "include", keepalive: true, headers: {"Content-Type": "application/json"},
       body: JSON.stringify({type, page: {jour: "Paris du jour", res: "Résultats", mise: "Ma mise", aide: "Aide"}[pageOuverte()] || "Accueil",
                             visitor_id: id, appareil})}).catch(() => {});
   } catch (_){}
 }
-setTimeout(() => suivre("vue"), 0);     /* apres la fin du script : pageOuverte est declaree plus bas */
+/* 04/12/2026 : lien « c'est moi » ouvert depuis l'admin (?moi=1) -> cet appareil n'est plus jamais compte et ses visites passees
+   sont effacees (le site public et la page admin n'ont pas la meme adresse, donc pas le meme stockage depuis le 04/11). */
+try {
+  if (new URLSearchParams(location.search).get("moi") === "1"){
+    const id = localStorage.getItem("gbet_vid");
+    localStorage.setItem("gbet_moi", "1");
+    if (id) setTimeout(() => fetch(apiActif() + "/api/track", {method: "POST", keepalive: true, headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({type: "moi", visitor_id: id})}).catch(() => {}), 0);
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
+} catch (_){}
+/* 04/12/2026 : une vue n'est comptee qu'apres 5 s de page visible (robots et ouvertures par erreur ignores) */
+setTimeout(() => { if (!document.hidden) suivre("vue"); }, 5000);
 setInterval(() => { if (!document.hidden) suivre("ping"); }, 30000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) suivre("ping"); });
 
